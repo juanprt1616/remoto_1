@@ -4,6 +4,7 @@
   "description": "Sistema de escritorio remoto para Windows 10/11 controlado desde navegador",
   "main": "servidor.js",
   "scripts": {
+    "start": "node servidor.js",
     "iniciar": "node servidor.js"
   },
   "dependencies": {
