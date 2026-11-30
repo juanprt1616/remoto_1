@@ -48,11 +48,11 @@ if errorlevel 1 (
 echo [3/3] Iniciando Remoto_1 en segundo plano (Iconos ocultos)...
 start "" powershell.exe -NoProfile -STA -WindowStyle Hidden -ExecutionPolicy Bypass -Command "Invoke-Expression ([System.IO.File]::ReadAllText('bandeja_sistema.ps1', [System.Text.Encoding]::UTF8))"
 
-:: Esperar 3 segundos para asegurar que el proceso en segundo plano haya arrancado antes de cerrar CMD
-ping 127.0.0.1 -n 4 >nul
+:: Esperar 5 segundos para asegurar que el proceso oculto haya arrancado antes de cerrar CMD
+ping 127.0.0.1 -n 6 >nul
 tasklist /fi "imagename eq node.exe" 2>nul | find /i "node.exe" >nul
 if errorlevel 1 (
-    start "Remoto_1 - Activo en Nube" /min "%COMANDO_NODE%" "%~dp0servidor.js"
+    powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -Command "Start-Process -FilePath '%COMANDO_NODE%' -ArgumentList '\"%~dp0servidor.js\"' -WorkingDirectory '%~dp0' -WindowStyle Hidden"
 )
 echo [OK] Remoto_1 activo y conectado a la nube.
 exit /b 0
